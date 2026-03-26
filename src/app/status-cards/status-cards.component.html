@@ -1,0 +1,9 @@
+<div class="status-cards">
+  <div *ngFor="let card of statusCards" class="card">
+    <h3>{{ card.title }}</h3>
+    <p class="percentage">{{ card.percentage }}</p>
+    <ul>
+      <li *ngFor="let detail of card.details">{{ detail }}</li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<div class="schedule-container">
+  <h2>SHOOT SCHEDULE</h2>
+  <table class="schedule-table">
+    <thead>
+      <tr>
+        <th>Time</th>
+        <th *ngFor="let day of schedule">{{ day.day }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let time of times">
+        <td class="time-cell">{{ time }}</td>
+        <td *ngFor="let day of schedule" class="day-cell">
+          <div *ngIf="getShootForTime(day, time)" class="shoot-item">
+            {{ getShootForTime(day, time).description }}<br>
+            {{ getShootForTime(day, time).time }} {{ getShootForTime(day, time).assignee }}
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

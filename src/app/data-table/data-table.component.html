@@ -1,0 +1,26 @@
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>SKU</th>
+      <th *ngIf="isProductsTab()">Product</th>
+      <th *ngIf="isShotsTab()">Shot</th>
+      <th *ngIf="isArtworkTab()">Artwork</th>
+      <th>Status</th>
+      <th>Date 1</th>
+      <th>Date 2</th>
+      <th>Project</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of filteredData()">
+      <td>{{ item.sku }}</td>
+      <td *ngIf="isProductsTab()">{{ item.product }}</td>
+      <td *ngIf="isShotsTab()">{{ item.shot }}</td>
+      <td *ngIf="isArtworkTab()">{{ item.artwork }}</td>
+      <td><span class="status-badge" [class]="'status-' + item.status.toLowerCase().replace(' ', '-')">{{ item.status }}</span></td>
+      <td>{{ item.date1 }}</td>
+      <td>{{ item.date2 }}</td>
+      <td>{{ item.project }}</td>
+    </tr>
+  </tbody>
+</table>

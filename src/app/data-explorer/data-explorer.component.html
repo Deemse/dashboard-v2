@@ -1,0 +1,11 @@
+<div class="data-explorer">
+  <h2>Data Explorer</h2>
+  <div class="tabs">
+    <button *ngFor="let tab of tabs" [class.active]="tab === activeTab()" (click)="setTab(tab)">{{ tab }}</button>
+  </div>
+  <div class="filters">
+    <button *ngFor="let filter of filters" [class.active]="filter === activeFilter()" (click)="setFilter(filter)">{{ filter }}</button>
+  </div>
+  <app-data-table [filter]="activeFilter()" [tab]="activeTab()"></app-data-table>
+  
+</div>
